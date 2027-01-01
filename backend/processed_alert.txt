@@ -1,0 +1,2406 @@
+--- PAGE 1 ---
+DSA Practical: All Programs with Source References
+Page 1
+DSA Practical: All Programs and References
+C++ code for all 40 questions (24 programs), taken unchanged from your two PDFs. Duplicates are marked,
+and every question carries its page reference.
+How to read this file
+• Programs, not questions: the 40 questions use 24 code sections. Each section lists every question it
+answers, with the full question text.
+• Duplicates: EXACT DUPLICATE means the question is word-for-word the same as an earlier one, so write
+the same program. SAME PROGRAM means a different question but the same code (with the small change
+noted). UNIQUE means one question, one program.
+• References: Q-PDF p.X = page in DSA_Questions_with_Answers.pdf (71 pages). A-PDF p.X = page in
+DSA_Answers.pdf (37 pages). Lab book = the assignment and set the code came from.
+• Header files (ststack.h, dystack.h, singlylist.h, doublylist.h) must sit in the same folder as the main .cpp file.
+Exact duplicates at a glance
+Group
+Questions
+What it is
+Write once
+1
+Q1 = Q14 = Q28
+Linear search on a random array
+Section 1
+2
+Q10 = Q38
+Reverse a string using a stack + palindrome
+Section 10
+3
+Q12 = Q36
+Evaluate postfix expression
+Section 12
+4
+Q24 = Q40
+Reverse the elements of a queue
+Section 21
+That is 9 questions in 4 groups, and 5 extra copies (Q14, Q28, Q36, Q38, Q40). So 40 questions come down to 35 distinct
+ones. Q26 (palindrome only) is not a duplicate but reuses the Q10 program.
+Index of programs
+#
+Program
+Questions
+A-PDF p.
+1
+Linear search (random array)
+Q1, Q14, Q28
+2
+2
+Bubble sort
+Q2, Q34
+2
+3
+Binary search
+Q3
+3
+4
+Insertion sort
+Q4, Q32
+4
+5
+Search a character in a name (positions + count)
+Q5
+5
+6
+Selection sort
+Q6
+6
+7
+Binary search on city names
+Q7
+7
+8
+Bubble sort on student names (asc/desc)
+Q8
+8
+9
+Insertion sort on percentages (asc/desc)
+Q9
+9
+10
+Reverse a string using a stack + palindrome check
+Q10, Q26, Q38
+10
+11
+Selection sort on a fixed string
+Q11, Q22
+11
+12
+Evaluate a postfix expression
+Q12, Q36
+12
+13
+Recursive merge sort (random array)
+Q13
+13
+14
+Quick sort
+Q15
+14
+15
+Static queue (Add, Display, Delete / Peek)
+Q16, Q18
+15
+16
+Merge sort on country names (strcmp)
+Q17
+17
+17
+Quick sort on country names (strcmp)
+Q19
+18
+18
+Dynamic queue (Add, Display, Delete / Peek)
+Q20, Q30
+19
+19
+Singly linked list (Create, Display, Search / Delete)
+Q21, Q23
+21
+--- PAGE 2 ---
+DSA Practical: All Programs with Source References
+Page 2
+#
+Program
+Questions
+A-PDF p.
+20
+Reverse the elements of a queue
+Q24, Q40
+25
+21
+Doubly linked list (Create, Display, Delete / Insert / Search)
+Q25, Q27, Q31
+26
+22
+Add two polynomials using linked lists
+Q29
+31
+23
+Static stack library (ststack.h)
+Q33, Q35
+33
+24
+Dynamic stack library (dystack.h)
+Q37, Q39
+35
+--- PAGE 3 ---
+DSA Practical: All Programs with Source References
+Page 3
+1. Q1 / Q14 / Q28 - Linear search (random array)
+Lab book: Assignment 1 Set A | A-PDF p.2
+Q
+Question text
+Status
+Q-PDF
+Q1
+Create a random array of n integers. Accept a value x from the user
+and use a linear search algorithm to check whether the number is
+present in the array or not and output the position if the number is
+present.
+ORIGINAL
+Q14, Q28 repeat it.
+p.2
+Q14
+Create a random array of n integers. Accept a value x from the user
+and use a linear search algorithm to check whether the number is
+present in the array or not and output the position if the number is
+present.
+EXACT DUPLICATE
+of Q1. Same code.
+p.16
+Q28
+Create a random array of n integers. Accept a value x from the user
+and use a linear search algorithm to check whether the number is
+present in the array or not and output the position if the number is
+present.
+EXACT DUPLICATE
+of Q1. Same code.
+p.46
+SETA-linear_searching_program.cpp
+#include<iostream>
+#include<cstdlib>
+#include<ctime>
+using namespace std;
+int main(){
+ int n,x;
+ cout<<"Enter the size of array: ";
+ cin>>n;
+ int arr[n];
+ srand(time(0));
+ for(int i=0;i<n;i++){
+ arr[i]=rand()%100;
+ cout<<arr[i]<<" ";
+ }
+ cout<<"\nEnter the number which you want to search: ";
+ cin>>x;
+ int position=-1;
+ for(int i=0;i<n;i++){
+ if(arr[i]==x){
+ position=i;
+ break;
+ }
+ }
+ if(position!=-1){
+ cout<<"\nElement is found at position "<<position+1<<endl;
+ }
+ else{
+ cout<<"\nElement is not found "<<endl;
+ }
+}
+2. Q2 / Q34 - Bubble sort
+Lab book: Assignment 2 Set A Q1 | A-PDF p.2
+Q
+Question text
+Status
+Q-PDF
+Q2
+Sort a random array of n integers (accept the value of n from the
+user) in ascending order by using bubble sort algorithm.
+SAME PROGRAM
+as Q34
+p.3
+Q34
+Read the n numbers from user and sort using bubble sort.
+SAME PROGRAM
+as Q2
+p.58
+Note: Q34 matches this code exactly. Question says random array: your zip code reads values from the user. If the question
+says random, replace the input loop with srand(time(0)); for(int i=0;i<n;i++){ arr[i]=rand()%100; } and add #include <cstdlib>
+and #include <ctime> (the same lines your linear search file already uses).
+set_A_Q_1.cpp
+#include <iostream>
+using namespace std;
+--- PAGE 4 ---
+DSA Practical: All Programs with Source References
+Page 4
+int main(){
+ int n;
+ cout <<"Enter the number of elements: ";
+ cin >> n;
+ int arr[n];
+ cout <<"Enter "<< n <<"integers: ";
+ for (int i = 0; i < n; i++){
+ cin >> arr[i];
+ }
+ for (int i = 0; i < n - 1; i++){
+ for (int j = 0; j < n - i - 1; j++){
+ if (arr[j] > arr[j + 1]){
+ int temp = arr[j];
+ arr[j] = arr[j + 1];
+ arr[j + 1] = temp;
+ }
+ }
+ }
+ cout <<"Sorted Array in Ascending Order: ";
+ for (int i = 0; i < n; i++){
+ cout << arr[i] <<" ";
+ }
+ cout<<"\n";
+ return 0;
+}
+3. Q3 - Binary search
+Lab book: Assignment 1 Set A | A-PDF p.3
+Q
+Question text
+Status
+Q-PDF
+Q3
+Accept n sorted values in array from user. Accept a value x from the
+user and use binary search algorithm to check whether the number
+is present in the sorted array or not and output the position if the
+number is present.
+UNIQUE
+p.4
+SETA-binary_searching_program.cpp
+#include<iostream>
+using namespace std;
+int main(){
+ int n,x;
+ cout<<"Enter the size of array: ";
+ cin>>n;
+ int arr[n];
+ cout<<"Enter "<<n<<" sorted elements:\n";
+ for(int i=0;i<n;i++){
+ cin>>arr[i];
+ }
+ cout<<"\nEnter the number which you want to search: ";
+ cin>>x;
+ int low=0;
+ int high=n-1;
+ int mid;
+ int found=0;
+ while(low<=high){
+ mid=(low+high)/2;
+ if(arr[mid]==x){
+ cout<<"Element found at position"<< mid+1<<endl;
+ found=1;
+ break;
+ }
+ else if(arr[mid]<x){
+ low=mid+1;
+ }
+ else{
+ high=mid-1;
+ }
+ }
+ if(found==0){
+ cout<<"Element not found."<<endl;
+ }
+ return 0;
+}
+--- PAGE 5 ---
+DSA Practical: All Programs with Source References
+Page 5
+4. Q4 / Q32 - Insertion sort
+Lab book: Assignment 2 Set A Q2 | A-PDF p.4
+Q
+Question text
+Status
+Q-PDF
+Q4
+Accept n integers from the user, including both zero and non-zero
+values. Apply the insertion sort algorithm to sort the integers in
+ascending order. Display the sorted list.
+SAME PROGRAM
+as Q32
+p.5
+Q32
+Sort a random array of n integers (accept the value of n from the
+user) in ascending order by using insertion sort algorithm.
+SAME PROGRAM
+as Q4
+p.55
+Note: Q4 matches this code exactly. For Q32: Question says random array: your zip code reads values from the user. If the
+question says random, replace the input loop with srand(time(0)); for(int i=0;i<n;i++){ arr[i]=rand()%100; } and add #include
+<cstdlib> and #include <ctime> (the same lines your linear search file already uses).
+set_A_Q_2.cpp
+#include <iostream>
+using namespace std;
+int main(){
+ int n;
+ cout << " Enter the number of elements: ";
+ cin >> n;
+ int arr[n];
+ cout <<"Enter " << n <<" integers: ";
+ for (int i = 0; i < n; i++){
+ cin >> arr[i];
+ }
+ for (int i = 1; i < n; i++)
+ {
+ int key = arr[i];
+ int j = i - 1;
+ while (j >= 0 && arr[j] > key){
+ arr[j + 1] = arr[j];
+ j--;
+ }
+ arr[j + 1] = key;
+ }
+ cout <<"\nSorted array in ascending order:\n";
+ for (int i = 0; i < n; i++){
+ cout << arr[i] << " ";
+ }
+ cout<<"\n";
+ return 0;
+}
+5. Q5 - Search a character in a name (positions + count)
+Lab book: Assignment 1 Set B Q1 | A-PDF p.5
+Q
+Question text
+Status
+Q-PDF
+Q5
+Accept a student name from the user, check whether a specific
+character is present in it using a linear search algorithm. If present,
+record the positions (indices) of its occurrences and count the total
+number of times it appears. If the character is not found, display an
+appropriate message.
+UNIQUE
+p.6
+Q1.cpp
+#include<iostream>
+#include<cstdlib>
+using namespace std;
+int main(){
+ string n;
+ cout<<"Enter your name: ";
+ getline(cin,n);
+ char x;
+ cout<<"Enter the character which you want to search in your name: ";
+ cin>>x;
+ int position=-1;
+ cout<<"\nCharacter is found at positions => ";
+--- PAGE 6 ---
+DSA Practical: All Programs with Source References
+Page 6
+ for(int i=0;i<n.length();i++){
+ if(n[i]==x){
+ position=i;
+ if(position!=-1){
+ cout<<position+1<<" ";
+ }
+ }
+ }
+ int count=0;
+ for(int i=0;i<n.length();i++){
+ if(n[i]==x){
+ count++;
+ }
+ }
+ cout<<"\nTotal numbers of times that character appears => "<<count<<endl;
+}
+6. Q6 - Selection sort
+Lab book: Assignment 2 Set A Q3 | A-PDF p.6
+Q
+Question text
+Status
+Q-PDF
+Q6
+Sort a random array of n integers (accept the value of n from the
+user) in ascending order by using a selection sort algorithm.
+UNIQUE
+p.7
+Note: Question says random array: your zip code reads values from the user. If the question says random, replace the input
+loop with srand(time(0)); for(int i=0;i<n;i++){ arr[i]=rand()%100; } and add #include <cstdlib> and #include <ctime> (the same
+lines your linear search file already uses).
+set_A_Q_3.cpp
+#include <iostream>
+using namespace std;
+int main(){
+ int n;
+ cout <<"Enter number of elements: ";
+ cin >> n;
+ int arr[n];
+ cout <<"Enter " << n << " elements:\n";
+ for(int i = 0; i < n; i++){
+ cin >> arr[i];
+ }
+ for(int i = 0; i < n - 1; i++){
+ int min = i;
+ for(int j = i + 1; j < n; j++){
+ if(arr[j] < arr[min]){
+ min = j;
+ }
+ }
+ if(min != i){
+ int temp = arr[i];
+ arr[i] = arr[min];
+ arr[min] = temp;
+ }
+ }
+ cout <<"Sorted Array in Ascending Order:\n";
+ for(int i = 0; i < n; i++){
+ cout << arr[i] <<" ";
+ }
+ cout<<endl;
+ return 0;
+}
+--- PAGE 7 ---
+DSA Practical: All Programs with Source References
+Page 7
+7. Q7 - Binary search on city names
+Lab book: Assignment 1 Set B Q2 | A-PDF p.7
+Q
+Question text
+Status
+Q-PDF
+Q7
+Accept a sorted list of city names from the user. Prompt the user to
+enter the name of a city to search for. Perform binary search to find
+the position of a specific city. If the city is not found, display an
+appropriate message.
+UNIQUE
+p.8
+Q2.cpp
+#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+using namespace std;
+int main() {
+ // Vector to store city names
+ vector<string> cities;
+ string input_name;
+ cout << "Enter city names (type 'END' when finished):\n";
+ while (true) {
+ getline(cin, input_name);
+ if (input_name == "END")
+ break;
+ cities.push_back(input_name);
+ }
+ // Check if the list is empty
+ if (cities.empty()) {
+ cout << "No cities entered.\n";
+ return 0;
+ }
+ // Sort the cities before binary search
+ sort(cities.begin(), cities.end());
+ // Display sorted list
+ cout << "\nSorted city list:\n";
+ for (const string &city : cities) {
+ cout << city << endl;
+ }
+ // Input city to search
+ string target;
+ cout << "\nEnter the city to search: ";
+ getline(cin, target);
+ // Binary Search
+ int low = 0;
+ int high = cities.size() - 1;
+ int foundIndex = -1;
+ while (low <= high) {
+ int mid = low + (high - low) / 2;
+ if (cities[mid] == target) {
+ foundIndex = mid;
+ break;
+ } else if (cities[mid] < target) {
+ low = mid + 1;
+ } else {
+ high = mid - 1;
+ }
+ }
+ // Display result
+ if (foundIndex != -1) {
+ cout << "\nSuccess! \"" << target
+ << "\" found at position " << foundIndex + 1 << "." << endl;
+ } else {
+--- PAGE 8 ---
+DSA Practical: All Programs with Source References
+Page 8
+ cout << "\n\"" << target << "\" was not found in the list." << endl;
+ }
+ return 0;
+}
+8. Q8 - Bubble sort on student names (asc/desc)
+Lab book: Assignment 2 Set B Q1 | A-PDF p.8
+Q
+Question text
+Status
+Q-PDF
+Q8
+Read the n student names from the user and sort the student names
+in ascending/descending order using bubble sort algorithm.
+UNIQUE
+p.9
+set_B_Q_1.cpp
+#include <iostream>
+#include<string>
+using namespace std;
+int main(){
+ int n, choice;
+ cout <<"Enter the number of students: ";
+ cin >> n;
+ string name[n];
+ cout <<"Enter student names:\n";
+ for (int i = 0; i < n; i++){
+ cin >> name[i];
+ }
+ cout <<"\n1. Ascending Order";
+ cout <<"\n2. Descending Order";
+ cout <<"\nEnter your choice: ";
+ cin >> choice;
+ for (int i = 0; i < n - 1; i++){
+ for (int j = 0; j < n - i - 1; j++){
+ if ((choice == 1 && name[j] > name[j + 1]) ||(choice == 2 && name[j] < name[j + 1])){
+ string temp = name[j];
+ name[j] = name[j + 1];
+ name[j + 1] = temp;
+ }
+ }
+ }
+ if (choice == 1)
+ cout <<"\nStudent Names in Ascending Order:\n";
+ else
+ cout<<"\nStudent Names in Descending Order:\n";
+ for (int i = 0; i < n; i++){
+ cout << name[i] << endl;
+ }
+ return 0;
+}
+9. Q9 - Insertion sort on percentages (asc/desc)
+Lab book: Assignment 2 Set B Q2 | A-PDF p.9
+Q
+Question text
+Status
+Q-PDF
+Q9
+Read the percentage of marks of n students from the user and sort
+the student percentages in ascending/descending order using
+insertion sort algorithm. Display the sorted list of student
+percentages.
+UNIQUE
+p.10
+set_B_Q_2.cpp
+#include <iostream>
+using namespace std;
+int main(){
+ int n, choice;
+ cout <<"Enter the number of students: ";
+ cin >> n;
+ float per[n];
+ cout <<"Enter the percentages of students:\n";
+ for (int i = 0; i < n; i++){
+ cin >> per[i];
+ }
+--- PAGE 9 ---
+DSA Practical: All Programs with Source References
+Page 9
+ cout <<"\nChoose Sorting Order";
+ cout <<"\n1. Ascending";
+ cout <<"\n2. Descending";
+ cout <<"\nEnter your choice: ";
+ cin >> choice;
+ for (int i = 1; i < n; i++){
+ float key = per[i];
+ int j = i - 1;
+ if (choice == 1){
+ while (j >= 0 && per[j] > key){
+ per[j + 1] = per[j];
+ j--;
+ }
+ }
+ else{
+ while (j >= 0 && per[j] < key){
+ per[j + 1] = per[j];
+ j--;
+ }
+ }
+ per[j + 1] = key;
+ }
+ cout <<"\nSorted Percentages:\n";
+ for (int i = 0; i < n; i++){
+ cout << per[i] << " ";
+ }
+ return 0;
+}
+10. Q10 / Q26 / Q38 - Reverse a string using a stack + palindrome check
+Lab book: Assignment 5 Set B Q1 | A-PDF p.10
+Q
+Question text
+Status
+Q-PDF
+Q10
+Write a program to reverse a string of characters using stack and
+check whether the given string is palindrome or not.
+ORIGINAL
+Q38 repeat it.
+p.11
+Q26
+Write a program that checks whether a string of characters is
+palindrome or not.
+SAME PROGRAM
+as Q10, Q38
+p.40
+Q38
+Write a C program to reverse a string of characters using stack and
+check whether the given string is palindrome or not.
+EXACT DUPLICATE
+of Q10. Same code.
+p.66
+Note: The zip has no separate stack-free palindrome program. This one does the palindrome check too, so use it for Q26 as
+well.
+set_b_Q_1.cpp
+#include <iostream>
+#include <cstring>
+using namespace std;
+#define MAX 100
+class Stack
+{
+ char arr[MAX];
+ int top;
+public:
+ Stack()
+ {
+ top = -1;
+ }
+ void push(char ch)
+ {
+ if (top == MAX - 1)
+ cout << "Stack Overflow";
+ else
+ arr[++top] = ch;
+ }
+ char pop()
+ {
+ if (top == -1)
+ return '\0';
+--- PAGE 10 ---
+DSA Practical: All Programs with Source References
+Page 10
+ else
+ return arr[top--];
+ }
+};
+int main()
+{
+ char str[MAX], reverse[MAX];
+ Stack s;
+ cout << "Enter a string: ";
+ cin >> str;
+ for (int i = 0; i < strlen(str); i++)
+ {
+ s.push(str[i]);
+ }
+ for (int i = 0; i < strlen(str); i++)
+ {
+ reverse[i] = s.pop();
+ }
+ reverse[strlen(str)] = '\0';
+ cout << "Reversed string: " << reverse << endl;
+ bool palindrome = true;
+ for (int i = 0; i < strlen(str); i++)
+ {
+ if (str[i] != reverse[i])
+ {
+ palindrome = false;
+ break;
+ }
+ }
+ if (palindrome)
+ cout << "The string is a Palindrome." << endl;
+ else
+ cout << "The string is not a Palindrome." << endl;
+ return 0;
+}
+11. Q11 / Q22 - Selection sort on a fixed string
+Lab book: Assignment 2 Set B Q3 | A-PDF p.11
+Q
+Question text
+Status
+Q-PDF
+Q11
+Apply a selection sort algorithm to sort the string “Have a Nice Day”
+in ascending order.
+SAME PROGRAM
+as Q22
+p.12
+Q22
+Apply a selection sort algorithm to sort the string “Welcome to
+MITACSC Alandi” in descending order.
+SAME PROGRAM
+as Q11
+p.29
+Note: This program prints both ascending and descending. For Q11 change the string on the char str[] = ... line to "Have a
+Nice Day" and show the ascending line. For Q22 keep the string and show the descending line.
+set_B_Q_3.cpp
+#include <iostream>
+#include <cstring>
+using namespace std;
+int main(){
+ char str[] = "Welcome to MITACSC Alandi";
+ char asc[100], desc[100];
+ strcpy(asc, str);
+ strcpy(desc, str);
+ int n = strlen(str);
+ for(int i = 0; i < n - 1; i++){
+ int min = i;
+ for(int j = i + 1; j < n; j++){
+ if(asc[j] < asc[min]){
+ min = j;
+ }
+ }
+ char temp = asc[i];
+--- PAGE 11 ---
+DSA Practical: All Programs with Source References
+Page 11
+ asc[i] = asc[min];
+ asc[min] = temp;
+ }
+ for(int i = 0; i < n - 1; i++){
+ int max = i;
+ for(int j = i + 1; j < n; j++){
+ if(desc[j] > desc[max]){
+ max = j;
+ }
+ }
+ char temp = desc[i];
+ desc[i] = desc[max];
+ desc[max] = temp;
+ }
+ cout <<"Original String : " << str << endl;
+ cout <<"Ascending Order : " << asc << endl;
+ cout <<"Descending Order : " << desc << endl;
+ return 0;
+}
+12. Q12 / Q36 - Evaluate a postfix expression
+Lab book: Assignment 5 Set B Q3 | A-PDF p.12
+Q
+Question text
+Status
+Q-PDF
+Q12
+Write a program to evaluate postfix expressions.
+ORIGINAL
+Q36 repeat it.
+p.13
+Q36
+Write a C program to evaluate postfix expressions.
+EXACT DUPLICATE
+of Q12. Same code.
+p.61
+set_b_Q_3.cpp
+#include <iostream>
+#include <cstring>
+using namespace std;
+#define MAX 100
+class Stack
+{
+ int arr[MAX];
+ int top;
+public:
+ Stack()
+ {
+ top = -1;
+ }
+ void push(int value)
+ {
+ arr[++top] = value;
+ }
+ int pop()
+ {
+ return arr[top--];
+ }
+ bool isEmpty()
+ {
+ return top == -1;
+ }
+};
+int main()
+{
+ char postfix[MAX];
+ Stack s;
+ cout << "Enter postfix expression: ";
+ cin >> postfix;
+ for (int i = 0; i < strlen(postfix); i++)
+ {
+ char ch = postfix[i];
+ if (ch >= '0' && ch <= '9')
+--- PAGE 12 ---
+DSA Practical: All Programs with Source References
+Page 12
+ {
+ s.push(ch - '0');
+ }
+ else
+ {
+ int b = s.pop();
+ int a = s.pop();
+ switch (ch)
+ {
+ case '+':
+ s.push(a + b);
+ break;
+ case '-':
+ s.push(a - b);
+ break;
+ case '*':
+ s.push(a * b);
+ break;
+ case '/':
+ s.push(a / b);
+ break;
+ case '%':
+ s.push(a % b);
+ break;
+ }
+ }
+ }
+ cout << "Result = " << s.pop() << endl;
+ return 0;
+}
+13. Q13 - Recursive merge sort (random array)
+Lab book: Assignment 3 Set A Q1 | A-PDF p.13
+Q
+Question text
+Status
+Q-PDF
+Q13
+Create a random array of n integers and sort the array in ascending
+order by using a recursive Merge sort algorithm.
+UNIQUE
+p.15
+set_A_Q_1.cpp
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+void merge(int arr[], int low, int mid, int high){
+ int i = low;
+ int j = mid + 1;
+ int k = 0;
+ int temp[100];
+ while (i <= mid && j <= high){
+ if (arr[i] <= arr[j]){
+ temp[k] = arr[i];
+ i++;
+ }
+ else{
+ temp[k] = arr[j];
+ j++;
+ }
+ k++;
+ }
+ while (i <= mid){
+ temp[k] = arr[i];
+ i++;
+ k++;
+ }
+ while (j <= high){
+ temp[k] = arr[j];
+ j++;
+ k++;
+ }
+--- PAGE 13 ---
+DSA Practical: All Programs with Source References
+Page 13
+ for (i = low, k = 0; i <= high; i++, k++){
+ arr[i] = temp[k];
+ }
+}
+void mergeSort(int arr[], int low, int high){
+ if (low < high){
+ int mid = (low + high) / 2;
+ mergeSort(arr, low, mid);
+ mergeSort(arr, mid + 1, high);
+ merge(arr, low, mid, high);
+ }
+}
+int main(){
+ int n;
+ int arr[100];
+ cout << "Enter number of elements: ";
+ cin >> n;
+ srand(time(0));
+ cout << "Random array: ";
+ for (int i = 0; i < n; i++){
+ arr[i] = rand() % 100;
+ cout << arr[i] << " ";
+ }
+ mergeSort(arr, 0, n - 1);
+ cout <<"\nSorted array: ";
+ for (int i = 0; i < n; i++){
+ cout << arr[i] <<" ";
+ }
+ cout<<"\n";
+ return 0;
+}
+14. Q15 - Quick sort
+Lab book: Assignment 3 Set A Q2 | A-PDF p.14
+Q
+Question text
+Status
+Q-PDF
+Q15
+Accept the array of n integers from the user and sort the array in
+ascending order by using a Quick sort algorithm.
+UNIQUE
+p.17
+set_A_Q_2.cpp
+#include <iostream>
+using namespace std;
+int partition(int arr[], int low, int high){
+ int pivot = arr[high];
+ int i = low - 1;
+ for (int j = low; j < high; j++){
+ if (arr[j] <= pivot){
+ i++;
+ int temp = arr[i];
+ arr[i] = arr[j];
+ arr[j] = temp;
+ }
+ }
+ int temp = arr[i + 1];
+ arr[i + 1] = arr[high];
+ arr[high] = temp;
+ return i + 1;
+}
+void quickSort(int arr[], int low, int high){
+ if (low < high){
+ int p = partition(arr, low, high);
+ quickSort(arr, low, p - 1);
+ quickSort(arr, p + 1, high);
+ }
+}
+int main(){
+ int n;
+ int arr[100];
+ cout <<"Enter number of elements: ";
+ cin >> n;
+ cout <<"Enter "<< n <<" elements:\n";
+ for (int i = 0; i < n; i++){
+ cin >> arr[i];
+ }
+ quickSort(arr, 0, n - 1);
+ cout <<"Sorted array: ";
+--- PAGE 14 ---
+DSA Practical: All Programs with Source References
+Page 14
+ for (int i = 0; i < n; i++){
+ cout << arr[i] <<" ";
+ }
+ cout<<"\n";
+ return 0;
+}
+15. Q16 / Q18 - Static queue (Add, Display, Delete / Peek)
+Lab book: Assignment 6 Set A Q1 | A-PDF p.15
+Q
+Question text
+Status
+Q-PDF
+Q16
+Perform the following operations using static implementation of
+Queue: a. Add() b. Display() c. Delete().
+SAME PROGRAM
+as Q18
+p.18
+Q18
+Perform the following operations using static implementation of
+Queue: a. Add() b. Display() c. Peek().
+SAME PROGRAM
+as Q16
+p.21
+Note: One program, menu has Add, Display, Delete and Peek, so it answers both questions.
+set_A_Q1.cpp
+#include <iostream>
+using namespace std;
+#define SIZE 5
+class Queue {
+ int queue[SIZE];
+ int front, rear;
+public:
+ Queue() {
+ front = rear = -1;
+ }
+ bool isEmpty() {
+ return front == -1;
+ }
+ bool isFull() {
+ return rear == SIZE - 1;
+ }
+ void Add(int data) {
+ if (isFull()) {
+ cout << "Queue is Full" << endl;
+ return;
+ }
+ if (front == -1)
+ front = 0;
+ rear++;
+ queue[rear] = data;
+ cout << "Inserted: " << data << endl;
+ }
+ void Display() {
+ if (isEmpty()) {
+ cout << "Queue is Empty" << endl;
+ return;
+ }
+ cout << "Queue: ";
+ for (int i = front; i <= rear; i++)
+ cout << queue[i] << " ";
+ cout << endl;
+ }
+ void Delete() {
+ if (isEmpty()) {
+ cout << "Queue is Empty" << endl;
+ return;
+ }
+ cout << "Deleted: " << queue[front] << endl;
+--- PAGE 15 ---
+DSA Practical: All Programs with Source References
+Page 15
+ if (front == rear)
+ front = rear = -1;
+ else
+ front++;
+ }
+ void Peek() {
+ if (isEmpty()) {
+ cout << "Queue is Empty" << endl;
+ return;
+ }
+ cout << "Front element: " << queue[front] << endl;
+ }
+};
+int main() {
+ Queue q;
+ int choice, data;
+ do {
+ cout << "\n1. Add";
+ cout << "\n2. Display";
+ cout << "\n3. Delete";
+ cout << "\n4. Peek";
+ cout << "\n5. Exit";
+ cout << "\nEnter choice: ";
+ cin >> choice;
+ switch (choice) {
+ case 1:
+ cout << "Enter data: ";
+ cin >> data;
+ q.Add(data);
+ break;
+ case 2:
+ q.Display();
+ break;
+ case 3:
+ q.Delete();
+ break;
+ case 4:
+ q.Peek();
+ break;
+ case 5:
+ cout << "Program ended." << endl;
+ break;
+ default:
+ cout << "Invalid choice." << endl;
+ }
+ } while (choice != 5);
+ return 0;
+}
+16. Q17 - Merge sort on country names (strcmp)
+Lab book: Assignment 3 Set B Q1 | A-PDF p.17
+Q
+Question text
+Status
+Q-PDF
+Q17
+Accept the names of n countries from the user and sort the list in
+alphabetical order (use strcmp) using Merge sort algorithm and
+display the sorted list of countries.
+UNIQUE
+p.20
+set_B_Q_1.cpp
+#include <iostream>
+#include <cstring>
+using namespace std;
+void merge(char country[][50], int low, int mid, int high){
+ char temp[100][50];
+ int i = low;
+--- PAGE 16 ---
+DSA Practical: All Programs with Source References
+Page 16
+ int j = mid + 1;
+ int k = 0;
+ while (i <= mid && j <= high){
+ if (strcmp(country[i], country[j]) <= 0){
+ strcpy(temp[k++], country[i++]);
+ }
+ else{
+ strcpy(temp[k++], country[j++]);
+ }
+ }
+ while (i <= mid){
+ strcpy(temp[k++], country[i++]);
+ }
+ while (j <= high){
+ strcpy(temp[k++], country[j++]);
+ }
+ for (i = low, k = 0; i <= high; i++, k++){
+ strcpy(country[i], temp[k]);
+ }
+}
+void mergeSort(char country[][50], int low, int high){
+ if (low < high){
+ int mid = (low + high) / 2;
+ mergeSort(country, low, mid);
+ mergeSort(country, mid + 1, high);
+ merge(country, low, mid, high);
+ }
+}
+int main(){
+ int n;
+ char country[100][50];
+ cout << "Enter number of countries: ";
+ cin >> n;
+ cout << "Enter country names:\n";
+ for (int i = 0; i < n; i++){
+ cin >> country[i];
+ }
+ mergeSort(country, 0, n - 1);
+ cout << "\nCountries in alphabetical order:\n";
+ for (int i = 0; i < n; i++){
+ cout << country[i] << endl;
+ }
+ return 0;
+}
+17. Q19 - Quick sort on country names (strcmp)
+Lab book: Assignment 3 Set B Q2 | A-PDF p.18
+Q
+Question text
+Status
+Q-PDF
+Q19
+Accept the names of n countries from the user and sort the list in
+alphabetical order (use strcmp) using Quick sort algorithm and
+display the sorted list of countries.
+UNIQUE
+p.23
+set_B_Q_2.cpp
+#include <iostream>
+#include <cstring>
+using namespace std;
+int partition(char country[][50], int low, int high){
+ char pivot[50];
+ strcpy(pivot, country[high]);
+ int i = low - 1;
+ for (int j = low; j < high; j++){
+ if (strcmp(country[j], pivot) <= 0){
+ i++;
+ char temp[50];
+ strcpy(temp, country[i]);
+ strcpy(country[i], country[j]);
+ strcpy(country[j], temp);
+ }
+ }
+ char temp[50];
+ strcpy(temp, country[i + 1]);
+ strcpy(country[i + 1], country[high]);
+ strcpy(country[high], temp);
+ return i + 1;
+--- PAGE 17 ---
+DSA Practical: All Programs with Source References
+Page 17
+}
+void quickSort(char country[][50], int low, int high){
+ if (low < high){
+ int p = partition(country, low, high);
+ quickSort(country, low, p - 1);
+ quickSort(country, p + 1, high);
+ }
+}
+int main(){
+ int n;
+ char country[100][50];
+ cout << "Enter number of countries: ";
+ cin >> n;
+ cout << "Enter country names:\n";
+ for (int i = 0; i < n; i++){
+ cin >> country[i];
+ }
+ quickSort(country, 0, n - 1);
+ cout << "\nCountries in alphabetical order:\n";
+ for (int i = 0; i < n; i++){
+ cout << country[i] << endl;
+ }
+ return 0;
+}
+18. Q20 / Q30 - Dynamic queue (Add, Display, Delete / Peek)
+Lab book: Assignment 6 Set A Q2 | A-PDF p.19
+Q
+Question text
+Status
+Q-PDF
+Q20
+Perform the following operations using dynamic implementation of
+Queue: a. Add() b. Display() c. Delete().
+SAME PROGRAM
+as Q30
+p.24
+Q30
+Perform the following operations using dynamic implementation of
+Queue: a. Add() b. Display() c. Peek().
+SAME PROGRAM
+as Q20
+p.49
+Note: One program, menu has Add, Display, Delete and Peek, so it answers both questions.
+set_A_Q2.cpp
+#include <iostream>
+using namespace std;
+struct Node {
+ int data;
+ Node* next;
+};
+class Queue {
+ Node* front;
+ Node* rear;
+public:
+ Queue() {
+ front = rear = nullptr;
+ }
+ void Add(int data) {
+ Node* newNode = new Node{data, nullptr};
+ if (rear == nullptr) {
+ front = rear = newNode;
+ } else {
+ rear->next = newNode;
+ rear = newNode;
+ }
+ cout << "Inserted: " << data << endl;
+ }
+ void Display() {
+ if (front == nullptr) {
+ cout << "Queue is Empty" << endl;
+ return;
+ }
+ Node* temp = front;
+ cout << "Queue: ";
+--- PAGE 18 ---
+DSA Practical: All Programs with Source References
+Page 18
+ while (temp != nullptr) {
+ cout << temp->data << " ";
+ temp = temp->next;
+ }
+ cout << endl;
+ }
+ void Delete() {
+ if (front == nullptr) {
+ cout << "Queue is Empty" << endl;
+ return;
+ }
+ Node* temp = front;
+ cout << "Deleted: " << temp->data << endl;
+ front = front->next;
+ if (front == nullptr)
+ rear = nullptr;
+ delete temp;
+ }
+ void Peek() {
+ if (front == nullptr) {
+ cout << "Queue is Empty" << endl;
+ return;
+ }
+ cout << "Front element: " << front->data << endl;
+ }
+ ~Queue() {
+ while (front != nullptr) {
+ Node* temp = front;
+ front = front->next;
+ delete temp;
+ }
+ rear = nullptr;
+ }
+};
+int main() {
+ Queue q;
+ int choice, data;
+ do {
+ cout << "\n1. Add";
+ cout << "\n2. Display";
+ cout << "\n3. Delete";
+ cout << "\n4. Peek";
+ cout << "\n5. Exit";
+ cout << "\nEnter choice: ";
+ cin >> choice;
+ switch (choice) {
+ case 1:
+ cout << "Enter data: ";
+ cin >> data;
+ q.Add(data);
+ break;
+ case 2:
+ q.Display();
+ break;
+ case 3:
+ q.Delete();
+ break;
+ case 4:
+ q.Peek();
+ break;
+ case 5:
+ cout << "Program ended." << endl;
+ break;
+ default:
+--- PAGE 19 ---
+DSA Practical: All Programs with Source References
+Page 19
+ cout << "Invalid choice." << endl;
+ }
+ } while (choice != 5);
+ return 0;
+}
+19. Q21 / Q23 - Singly linked list (Create, Display, Search / Delete)
+Lab book: Assignment 4 Set A Q1 | A-PDF p.21
+Q
+Question text
+Status
+Q-PDF
+Q21
+Implement a singly linked list of integers with the operations: a.
+Create b. Display c. Search.
+SAME PROGRAM
+as Q23
+p.26
+Q23
+Implement a singly linked list of integers with the operations: a.
+Create b. Display c. Delete.
+SAME PROGRAM
+as Q21
+p.30
+Note: Save the header as singlylist.h in the same folder as the main file. The menu has Create, Search, Insert, Delete and
+Display, so one program answers both questions.
+singlylist.h
+#ifndef SINGLYLIST_H
+#define SINGLYLIST_H
+#include <iostream>
+using namespace std;
+struct Node{
+ int data;
+ Node* next;
+};
+Node* createNode(int value){
+ Node* newNode = new Node;
+ newNode->data = value;
+ newNode->next = NULL;
+ return newNode;
+}
+void display(Node* head){
+ if (head == NULL){
+ cout <<"List is empty!"<< endl;
+ return;
+ }
+ Node* temp = head;
+ cout <<"Linked List: ";
+ while (temp != NULL){
+ cout << temp->data << " -> ";
+ temp = temp->next;
+ }
+ cout <<"NULL"<< endl;
+}
+void insertFirst(Node*& head, int value){
+ Node* newNode = createNode(value);
+ newNode->next = head;
+ head = newNode;
+ cout <<"Element inserted at first position."<< endl;
+}
+void insertLast(Node*& head, int value){
+ Node* newNode = createNode(value);
+ if (head == NULL){
+ head = newNode;
+ cout <<"Element inserted at last position."<< endl;
+ return;
+ }
+ Node* temp = head;
+ while (temp->next != NULL){
+ temp = temp->next;
+ }
+ temp->next = newNode;
+ cout <<"Element inserted at last position."<< endl;
+}
+void insertPosition(Node*& head, int value, int position){
+ if (position <= 0){
+ cout <<"Invalid position!"<< endl;
+ return;
+ }
+ if (position == 1){
+ insertFirst(head, value);
+ return;
+--- PAGE 20 ---
+DSA Practical: All Programs with Source References
+Page 20
+ }
+ Node* newNode = createNode(value);
+ Node* temp = head;
+ for (int i = 1; i < position - 1 && temp != NULL; i++){
+ temp = temp->next;
+ }
+ if (temp == NULL){
+ cout <<"Invalid position!"<< endl;
+ delete newNode;
+ return;
+ }
+ newNode->next = temp->next;
+ temp->next = newNode;
+ cout <<"Element inserted at position "<< position << "." << endl;
+}
+// Search an element
+void search(Node* head, int value){
+ Node* temp = head;
+ int position = 1;
+ while (temp != NULL){
+ if (temp->data == value){
+ cout <<"Element found at position "<< position << "." <<endl;
+ return;
+ }
+ temp = temp->next;
+ position++;
+ }
+ cout <<"Element not found!"<< endl;
+}
+// Delete first node
+void deleteFirst(Node*& head){
+ if (head == NULL){
+ cout <<"List is empty!"<< endl;
+ return;
+ }
+ Node* temp = head;
+ head = head->next;
+ delete temp;
+ cout <<"First element deleted."<<endl;
+}
+// Delete last node
+void deleteLast(Node*& head){
+ if (head == NULL){
+ cout <<"List is empty!"<< endl;
+ return;
+ }
+ if (head->next == NULL){
+ delete head;
+ head = NULL;
+ cout <<"Last element deleted."<<endl;
+ return;
+ }
+ Node* temp = head;
+ while (temp->next->next != NULL){
+ temp = temp->next;
+ }
+ delete temp->next;
+ temp->next = NULL;
+ cout <<"Last element deleted."<<endl;
+}
+// Delete node from a particular position
+void deletePosition(Node*& head, int position){
+ if (head == NULL){
+ cout <<"List is empty!"<< endl;
+ return;
+ }
+ if (position <= 0){
+ cout <<"Invalid position!"<< endl;
+ return;
+ }
+ if (position == 1){
+ deleteFirst(head);
+ return;
+ }
+ Node* temp = head;
+ for (int i = 1; i < position - 1 && temp != NULL; i++){
+ temp = temp->next;
+ }
+ if (temp == NULL || temp->next == NULL){
+ cout <<"Invalid position!"<< endl;
+ return;
+--- PAGE 21 ---
+DSA Practical: All Programs with Source References
+Page 21
+ }
+ Node* deleteNode = temp->next;
+ temp->next = deleteNode->next;
+ delete deleteNode;
+ cout <<"Element at position " << position <<" deleted."<< endl;
+}
+#endif
+set_A_Q1.cpp (main)
+#include <iostream>
+#include "singlylist.h"
+using namespace std;
+int main(){
+ Node* head = NULL;
+ int choice;
+ int value;
+ int position;
+ do{
+ cout <<"\n========== SINGLY LINKED LIST ==========\n";
+ cout <<"1. Create and Display List\n";
+ cout <<"2. Search Element\n";
+ cout <<"3. Insert Element\n";
+ cout <<"4. Delete Element\n";
+ cout <<"5. Display List\n";
+ cout <<"6. Exit\n";
+ cout <<"=========================================\n";
+ cout <<"Enter your choice: ";
+ cin >> choice;
+ switch (choice){
+ case 1:{
+ int n;
+ cout <<"Enter number of elements: ";
+ cin >> n;
+ head = NULL;
+ for (int i = 0; i < n; i++){
+ cout <<"Enter element "<< i + 1 << ":";
+ cin >> value;
+ insertLast(head, value);
+ }
+ cout <<"\nCreated List:\n";
+ display(head);
+ break;
+ }
+ case 2:{
+ cout <<"Enter element to search: ";
+ cin >> value;
+ search(head, value);
+ break;
+ }
+ case 3:{
+ int insertChoice;
+ cout <<"\n----- INSERT MENU -----\n";
+ cout <<"1. Insert at First\n";
+ cout <<"2. Insert at Middle/Position\n";
+ cout <<"3. Insert at Last\n";
+ cout <<"Enter choice: ";
+ cin >> insertChoice;
+ cout <<"Enter element: ";
+ cin >> value;
+ if (insertChoice == 1){
+ insertFirst(head, value);
+ }
+ else if (insertChoice == 2){
+ cout <<"Enter position: ";
+ cin >> position;
+ insertPosition(head, value, position);
+ }
+ else if (insertChoice == 3){
+ insertLast(head, value);
+ }
+ else{
+ cout <<"Invalid choice!"<< endl;
+ }
+ display(head);
+ break;
+ }
+ case 4:{
+ int deleteChoice;
+ cout <<"\n----- DELETE MENU -----\n";
+ cout <<"1. Delete First\n";
+--- PAGE 22 ---
+DSA Practical: All Programs with Source References
+Page 22
+ cout <<"2. Delete Middle/Position\n";
+ cout <<"3. Delete Last\n";
+ cout <<"Enter choice: ";
+ cin >> deleteChoice;
+ if (deleteChoice == 1){
+ deleteFirst(head);
+ }
+ else if (deleteChoice == 2){
+ cout <<"Enter position: ";
+ cin >> position;
+ deletePosition(head, position);
+ }
+ else if (deleteChoice == 3){
+ deleteLast(head);
+ }
+ else{
+ cout <<"Invalid choice!"<< endl;
+ }
+ display(head);
+ break;
+ }
+ case 5:{
+ display(head);
+ break;
+ }
+ case 6:{
+ cout <<"Program terminated."<< endl;
+ break;
+ }
+ default:{
+ cout <<"Invalid choice! Try again."<< endl;
+ }
+ }
+ } while (choice != 6);
+ return 0;
+}
+20. Q24 / Q40 - Reverse the elements of a queue
+Lab book: Assignment 6 Set B Q2 | A-PDF p.25
+Q
+Question text
+Status
+Q-PDF
+Q24
+Write a program to reverse the elements of a queue.
+ORIGINAL
+Q40 repeat it.
+p.34
+Q40
+Write a program to reverse the elements of a queue.
+EXACT DUPLICATE
+of Q24. Same code.
+p.71
+set_B_Q2.cpp
+#include <iostream>
+#include <queue>
+#include <stack>
+using namespace std;
+int main() {
+ queue<int> q;
+ stack<int> s;
+ int n, data;
+ cout << "Enter number of elements: ";
+ cin >> n;
+ if (n < 0) {
+ cout << "Invalid number of elements." << endl;
+ return 0;
+ }
+ for (int i = 0; i < n; i++) {
+ cout << "Enter element: ";
+ cin >> data;
+ q.push(data);
+ }
+ cout << "\nOriginal queue: ";
+ queue<int> temp = q;
+ while (!temp.empty()) {
+--- PAGE 23 ---
+DSA Practical: All Programs with Source References
+Page 23
+ cout << temp.front() << " ";
+ temp.pop();
+ }
+ while (!q.empty()) {
+ s.push(q.front());
+ q.pop();
+ }
+ while (!s.empty()) {
+ q.push(s.top());
+ s.pop();
+ }
+ cout << "\nReversed queue: ";
+ while (!q.empty()) {
+ cout << q.front() << " ";
+ q.pop();
+ }
+ cout << endl;
+ return 0;
+}
+21. Q25 / Q27 / Q31 - Doubly linked list (Create, Display, Delete / Insert /
+Search)
+Lab book: Assignment 4 Set B Q1 | A-PDF p.26
+Q
+Question text
+Status
+Q-PDF
+Q25
+Implement a doubly linked list of integers with the operations: a.
+Create b. Display c. Delete.
+SAME PROGRAM
+as Q27, Q31
+p.35
+Q27
+Implement a doubly linked list of integers with the operations: a.
+Create b. Display c. Insert.
+SAME PROGRAM
+as Q25, Q31
+p.42
+Q31
+Implement a doubly linked list of integers with the operations: a.
+Create b. Display c. Search.
+SAME PROGRAM
+as Q25, Q27
+p.51
+Note: Save the header as doublylist.h in the same folder as the main file. The menu has Search, Insert (first/middle/last),
+Delete and Display, so one program answers all three.
+doublylist.h
+#ifndef DOUBLYLIST_H
+#define DOUBLYLIST_H
+#include <iostream>
+using namespace std;
+struct Node
+{
+ int data;
+ Node *prev;
+ Node *next;
+};
+class DoublyList
+{
+private:
+ Node *head;
+public:
+ DoublyList()
+ {
+ head = NULL;
+ }
+ // Create a doubly linked list
+ void create()
+ {
+ int n, value;
+ cout << "Enter number of nodes: ";
+ cin >> n;
+--- PAGE 24 ---
+DSA Practical: All Programs with Source References
+Page 24
+ for (int i = 0; i < n; i++)
+ {
+ cout << "Enter element " << i + 1 << ": ";
+ cin >> value;
+ insertLast(value);
+ }
+ cout << "Doubly linked list created successfully.\n";
+ }
+ // Display list
+ void display()
+ {
+ if (head == NULL)
+ {
+ cout << "List is empty.\n";
+ return;
+ }
+ Node *temp = head;
+ cout << "Doubly Linked List: ";
+ while (temp != NULL)
+ {
+ cout << temp->data << " <-> ";
+ temp = temp->next;
+ }
+ cout << "NULL\n";
+ }
+ // Search an element
+ void search(int key)
+ {
+ Node *temp = head;
+ int position = 1;
+ while (temp != NULL)
+ {
+ if (temp->data == key)
+ {
+ cout << "Element " << key
+ << " found at position "
+ << position << ".\n";
+ return;
+ }
+ temp = temp->next;
+ position++;
+ }
+ cout << "Element " << key << " not found.\n";
+ }
+ // Insert at first
+ void insertFirst(int value)
+ {
+ Node *newNode = new Node;
+ newNode->data = value;
+ newNode->prev = NULL;
+ newNode->next = head;
+ if (head != NULL)
+ head->prev = newNode;
+ head = newNode;
+ cout << "Element inserted at first position.\n";
+ }
+ // Insert at last
+ void insertLast(int value)
+ {
+ Node *newNode = new Node;
+ newNode->data = value;
+ newNode->next = NULL;
+ if (head == NULL)
+ {
+--- PAGE 25 ---
+DSA Practical: All Programs with Source References
+Page 25
+ newNode->prev = NULL;
+ head = newNode;
+ return;
+ }
+ Node *temp = head;
+ while (temp->next != NULL)
+ temp = temp->next;
+ temp->next = newNode;
+ newNode->prev = temp;
+ cout << "Element inserted at last position.\n";
+ }
+ // Insert at a particular position
+ void insertPosition(int value, int position)
+ {
+ if (position <= 0)
+ {
+ cout << "Invalid position.\n";
+ return;
+ }
+ if (position == 1)
+ {
+ insertFirst(value);
+ return;
+ }
+ Node *temp = head;
+ for (int i = 1; i < position - 1 && temp != NULL; i++)
+ temp = temp->next;
+ if (temp == NULL)
+ {
+ cout << "Invalid position.\n";
+ return;
+ }
+ if (temp->next == NULL)
+ {
+ insertLast(value);
+ return;
+ }
+ Node *newNode = new Node;
+ newNode->data = value;
+ newNode->next = temp->next;
+ newNode->prev = temp;
+ temp->next->prev = newNode;
+ temp->next = newNode;
+ cout << "Element inserted at position "
+ << position << ".\n";
+ }
+ // Delete an element
+ void deleteElement(int key)
+ {
+ if (head == NULL)
+ {
+ cout << "List is empty.\n";
+ return;
+ }
+ Node *temp = head;
+ while (temp != NULL && temp->data != key)
+ temp = temp->next;
+ if (temp == NULL)
+ {
+ cout << "Element not found.\n";
+ return;
+ }
+ if (temp->prev != NULL)
+--- PAGE 26 ---
+DSA Practical: All Programs with Source References
+Page 26
+ temp->prev->next = temp->next;
+ else
+ head = temp->next;
+ if (temp->next != NULL)
+ temp->next->prev = temp->prev;
+ delete temp;
+ cout << "Element deleted successfully.\n";
+ }
+};
+#endif
+set_B_Q1.cpp (main)
+#include <iostream>
+#include "doublylist.h"
+using namespace std;
+int main()
+{
+ DoublyList list;
+ int choice;
+ int value;
+ int position;
+ do
+ {
+ cout << "\n========== DOUBLY LINKED LIST ==========\n";
+ cout << "1. Create and Display List\n";
+ cout << "2. Search Element\n";
+ cout << "3. Insert at First\n";
+ cout << "4. Insert at Middle / Particular Position\n";
+ cout << "5. Insert at Last\n";
+ cout << "6. Delete Element\n";
+ cout << "7. Display List\n";
+ cout << "8. Exit\n";
+ cout << "========================================\n";
+ cout << "Enter your choice: ";
+ cin >> choice;
+ switch (choice)
+ {
+ case 1:
+ list.create();
+ list.display();
+ break;
+ case 2:
+ cout << "Enter element to search: ";
+ cin >> value;
+ list.search(value);
+ break;
+ case 3:
+ cout << "Enter element: ";
+ cin >> value;
+ list.insertFirst(value);
+ list.display();
+ break;
+ case 4:
+ cout << "Enter element: ";
+ cin >> value;
+ cout << "Enter position: ";
+ cin >> position;
+ list.insertPosition(value, position);
+ list.display();
+ break;
+ case 5:
+ cout << "Enter element: ";
+ cin >> value;
+ list.insertLast(value);
+--- PAGE 27 ---
+DSA Practical: All Programs with Source References
+Page 27
+ list.display();
+ break;
+ case 6:
+ cout << "Enter element to delete: ";
+ cin >> value;
+ list.deleteElement(value);
+ list.display();
+ break;
+ case 7:
+ list.display();
+ break;
+ case 8:
+ cout << "Program terminated.\n";
+ break;
+ default:
+ cout << "Invalid choice. Please try again.\n";
+ }
+ } while (choice != 8);
+ return 0;
+}
+22. Q29 - Add two polynomials using linked lists
+Lab book: Assignment 4 Set B Q2 | A-PDF p.31
+Q
+Question text
+Status
+Q-PDF
+Q29
+Write a program that adds two single variable polynomials. Each
+polynomial should be represented as a list with linked list
+implementation.
+UNIQUE
+p.47
+set_B_Q2.cpp
+#include <iostream>
+using namespace std;
+struct Node
+{
+ int coeff;
+ int exp;
+ Node *next;
+};
+class Polynomial
+{
+ Node *head;
+public:
+ Polynomial()
+ {
+ head = NULL;
+ }
+ void insert(int coeff, int exp)
+ {
+ Node *newNode = new Node;
+ newNode->coeff = coeff;
+ newNode->exp = exp;
+ newNode->next = NULL;
+ if (head == NULL)
+ {
+ head = newNode;
+ return;
+ }
+ Node *temp = head;
+ while (temp->next != NULL)
+ temp = temp->next;
+ temp->next = newNode;
+--- PAGE 28 ---
+DSA Practical: All Programs with Source References
+Page 28
+ }
+ void create()
+ {
+ int n, coeff, exp;
+ cout << "Enter number of terms: ";
+ cin >> n;
+ for (int i = 0; i < n; i++)
+ {
+ cout << "Enter coefficient and exponent: ";
+ cin >> coeff >> exp;
+ insert(coeff, exp);
+ }
+ }
+ void display()
+ {
+ Node *temp = head;
+ while (temp != NULL)
+ {
+ cout << temp->coeff << "x^" << temp->exp;
+ if (temp->next != NULL)
+ cout << " + ";
+ temp = temp->next;
+ }
+ cout << endl;
+ }
+ Node *getHead()
+ {
+ return head;
+ }
+ void add(Polynomial p1, Polynomial p2)
+ {
+ Node *a = p1.getHead();
+ Node *b = p2.getHead();
+ while (a != NULL && b != NULL)
+ {
+ if (a->exp == b->exp)
+ {
+ int sum = a->coeff + b->coeff;
+ if (sum != 0)
+ insert(sum, a->exp);
+ a = a->next;
+ b = b->next;
+ }
+ else if (a->exp > b->exp)
+ {
+ insert(a->coeff, a->exp);
+ a = a->next;
+ }
+ else
+ {
+ insert(b->coeff, b->exp);
+ b = b->next;
+ }
+ }
+ while (a != NULL)
+ {
+ insert(a->coeff, a->exp);
+ a = a->next;
+ }
+ while (b != NULL)
+ {
+ insert(b->coeff, b->exp);
+ b = b->next;
+ }
+ }
+};
+int main()
+--- PAGE 29 ---
+DSA Practical: All Programs with Source References
+Page 29
+{
+ Polynomial p1, p2, p3;
+ cout << "Enter first polynomial:\n";
+ p1.create();
+ cout << "Enter second polynomial:\n";
+ p2.create();
+ cout << "\nFirst Polynomial: ";
+ p1.display();
+ cout << "Second Polynomial: ";
+ p2.display();
+ p3.add(p1, p2);
+ cout << "Sum of Polynomials: ";
+ p3.display();
+ return 0;
+}
+23. Q33 / Q35 - Static stack library (ststack.h)
+Lab book: Assignment 5 Set A Q1 | A-PDF p.33
+Q
+Question text
+Status
+Q-PDF
+Q33
+Implement a stack library (ststack.h) of integers using a static
+implementation of the stack. Perform the following operations using
+static implementation of stack: a. Push() b. Pop() c. Display().
+SAME PROGRAM
+as Q35
+p.56
+Q35
+Implement a stack library (ststack.h) of integers using a static
+implementation of the stack. Perform the following operations using
+static implementation of stack: a. Push() b. Pop() c. Peek().
+SAME PROGRAM
+as Q33
+p.59
+Note: Save the header as ststack.h in the same folder as the main file. The menu has Push, Pop, Peek and Display, so one
+program answers both.
+ststack.h
+#ifndef STSTACK_H
+#define STSTACK_H
+#include <iostream>
+using namespace std;
+#define SIZE 5
+class Stack
+{
+private:
+ int stack[SIZE];
+ int top;
+public:
+ Stack()
+ {
+ top = -1;
+ }
+ bool isFull()
+ {
+ return top == SIZE - 1;
+ }
+ bool isEmpty()
+ {
+ return top == -1;
+ }
+ void Push(int data)
+ {
+ if (isFull())
+ {
+ cout << "Stack Overflow" << endl;
+ return;
+--- PAGE 30 ---
+DSA Practical: All Programs with Source References
+Page 30
+ }
+ top++;
+ stack[top] = data;
+ cout << "Data pushed successfully" << endl;
+ }
+ int Pop()
+ {
+ if (isEmpty())
+ {
+ cout << "Stack Underflow" << endl;
+ return -1;
+ }
+ int data = stack[top];
+ top--;
+ return data;
+ }
+ int Peek()
+ {
+ if (isEmpty())
+ {
+ cout << "Stack is Empty" << endl;
+ return -1;
+ }
+ return stack[top];
+ }
+ void Display()
+ {
+ if (isEmpty())
+ {
+ cout << "Stack is Empty" << endl;
+ return;
+ }
+ cout << "Stack elements are:" << endl;
+ for (int i = top; i >= 0; i--)
+ {
+ cout << stack[i] << endl;
+ }
+ }
+};
+#endif
+set_A_Q_1.cpp (main)
+#include <iostream>
+#include "ststack.h"
+using namespace std;
+int main()
+{
+ Stack s;
+ int choice, data;
+ while (true)
+ {
+ cout << "\nMENU";
+ cout << "\n1. PUSH";
+ cout << "\n2. POP";
+ cout << "\n3. PEEK";
+ cout << "\n4. DISPLAY";
+ cout << "\n5. EXIT";
+ cout << "\nEnter your choice: ";
+ cin >> choice;
+ switch (choice)
+ {
+ case 1:
+ cout << "Enter data to push: ";
+ cin >> data;
+ s.Push(data);
+ break;
+--- PAGE 31 ---
+DSA Practical: All Programs with Source References
+Page 31
+ case 2:
+ data = s.Pop();
+ if (data != -1)
+ cout << "Popped element = " << data << endl;
+ break;
+ case 3:
+ data = s.Peek();
+ if (data != -1)
+ cout << "Topmost element = " << data << endl;
+ break;
+ case 4:
+ s.Display();
+ break;
+ case 5:
+ return 0;
+ default:
+ cout << "Invalid choice" << endl;
+ }
+ }
+ return 0;
+}
+24. Q37 / Q39 - Dynamic stack library (dystack.h)
+Lab book: Assignment 5 Set A Q2 | A-PDF p.35
+Q
+Question text
+Status
+Q-PDF
+Q37
+Implement a stack library (dystack.h) of integers using a dynamic
+(linked list). Perform the following operations using dynamic
+implementation of stack: a. Push() b. Pop() c. Display().
+SAME PROGRAM
+as Q39
+p.63
+Q39
+Implement a stack library (dystack.h) of integers using a dynamic
+(linked list). Perform the following operations using dynamic
+implementation of stack: a. Push() b. Pop() c. Peek().
+SAME PROGRAM
+as Q37
+p.68
+Note: Save the header as dystack.h in the same folder as the main file. The menu has Push, Pop, Peek and Display, so one
+program answers both.
+dystack.h
+#ifndef DYSTACK_H
+#define DYSTACK_H
+#include <iostream>
+using namespace std;
+class Stack
+{
+private:
+ struct Node
+ {
+ int data;
+ Node *next;
+ };
+ Node *top;
+public:
+ Stack()
+ {
+ top = NULL;
+ }
+ bool isEmpty()
+ {
+ return top == NULL;
+ }
+ void Push(int data)
+--- PAGE 32 ---
+DSA Practical: All Programs with Source References
+Page 32
+ {
+ Node *newNode = new Node;
+ newNode->data = data;
+ newNode->next = top;
+ top = newNode;
+ cout << "Data pushed successfully" << endl;
+ }
+ int Pop()
+ {
+ if (isEmpty())
+ {
+ cout << "Stack Underflow" << endl;
+ return -1;
+ }
+ Node *temp = top;
+ int data = top->data;
+ top = top->next;
+ delete temp;
+ return data;
+ }
+ int Peek()
+ {
+ if (isEmpty())
+ {
+ cout << "Stack is Empty" << endl;
+ return -1;
+ }
+ return top->data;
+ }
+ void Display()
+ {
+ if (isEmpty())
+ {
+ cout << "Stack is Empty" << endl;
+ return;
+ }
+ Node *temp = top;
+ cout << "Stack elements are:" << endl;
+ while (temp != NULL)
+ {
+ cout << temp->data << endl;
+ temp = temp->next;
+ }
+ }
+};
+#endif
+set_A_Q_2.cpp (main)
+#include <iostream>
+#include "dystack.h"
+using namespace std;
+int main()
+{
+ Stack s;
+ int choice, data;
+ while (true)
+ {
+ cout << "\nMENU";
+ cout << "\n1. PUSH";
+ cout << "\n2. POP";
+ cout << "\n3. PEEK";
+ cout << "\n4. DISPLAY";
+ cout << "\n5. EXIT";
+ cout << "\nEnter your choice: ";
+--- PAGE 33 ---
+DSA Practical: All Programs with Source References
+Page 33
+ cin >> choice;
+ switch (choice)
+ {
+ case 1:
+ cout << "Enter data to push: ";
+ cin >> data;
+ s.Push(data);
+ break;
+ case 2:
+ data = s.Pop();
+ if (data != -1)
+ cout << "Popped element = " << data << endl;
+ break;
+ case 3:
+ data = s.Peek();
+ if (data != -1)
+ cout << "Topmost element = " << data << endl;
+ break;
+ case 4:
+ s.Display();
+ break;
+ case 5:
+ return 0;
+ default:
+ cout << "Invalid choice" << endl;
+ }
+ }
+ return 0;
+}
