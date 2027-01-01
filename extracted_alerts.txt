@@ -1,0 +1,32 @@
+
+--- PAGE 1 ---
+MEDICINE RECALL ALERT
+
+FICTIONAL OCR TEST DOCUMENT — NOT A REAL NOTICE
+
+This sample is deliberately fabricated for testing the
+RecallCheck OCR workflow.
+
+It is not a real recall, quality alert, government notice,
+
+or medical safety notice.
+
+Medicine Name: Test Paracetamol 500 mg
+
+Manufacturer: ABC Pharmaceuticals (Fictional)
+
+Batch No: OCRTEST20261220
+
+Reason: Fictional quality control issue — testing purposes
+only.
+
+Alert Date: 2026-12-20
+
+Source: Fictional test record
+
+TESTING NOTICE:
+
+This document exists solely to validate OCR text
+extraction in a software prototype.
+
+Do not use it to make decisions about any real medicine.
